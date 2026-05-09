@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkVault | My Bookmarks</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css"> 
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark mb-4 nav-custom">
+  <div class="container">
+    <a class="navbar-brand fw-bold fs-4" href="#">
+      <i class="bi bi-bookmark-heart-fill me-2"></i>LinkVault
+    </a>
+
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav me-auto ms-4">
+        <li class="nav-item">
+          <a class="nav-link" href="categories.html">
+            <i class="bi bi-grid me-1"></i>Categories
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link" href="bookmarks.html">
+            <i class="bi bi-bookmark me-1"></i>Bookmarks
+          </a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link active" href="notes.html">
+            <i class="bi bi-journal-text me-1"></i>Notes
+          </a>
+        </li>
+      </ul>
+
+      <div class="d-flex align-items-center gap-3">
+        <span class="text-white-50 small" id="userEmail"></span>
+        <button class="btn btn-outline-light btn-sm px-3">
+          Logout
+        </button>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-5">
+        <div>
+            <h2 class="fw-bold mb-0">My Bookmarks</h2>
+            <p class="text-muted">Access your saved links instantly</p>
+        </div>
+        <button class="btn btn-add-custom" data-bs-toggle="modal" data-bs-target="#bookmarkModal">
+            <i class="bi bi-plus-circle-fill me-2 "></i> Add Bookmark
+        </button>
+    </div>
+
+    <div class="d-flex gap-2 mb-4">
+        <span class="badge rounded-pill bg-primary p-2 px-3">All</span>
+
+    </div>
+
+    <div id="emptyBookmarks" class="text-center py-5">
+    <i class="bi bi-bookmark-x" style="font-size:70px; color:#667eea;"></i>
+    <h4 class="fw-bold mt-3">No Bookmarks Yet</h4>
+    <p class="text-muted">Start by adding your first bookmark</p>
+</div>
+
+    <div class="row g-4" id="bookmarksGrid">
+        <!-- Bookmark Item Example -->
+        <div class="col-md-6 col-lg-4">
+            <!-- <div class="card h-100 bookmark-card p-3"> -->
+
+            
+            <!-- <div class="card h-100 bookmark-card p-3">
+                <div class="d-flex justify-content-between align-items-start mb-3">
+                    <div class="icon-box bg-soft-primary">
+                        <i class="bi bi-link-45deg fs-4"></i>
+                    </div>
+                    <div class="dropdown">
+                        <button class="btn btn-link text-muted p-0" data-bs-toggle="dropdown">
+                            <i class="bi bi-three-dots-vertical"></i>
+                        </button>
+                        <ul class="dropdown-menu border-0 shadow-sm">
+                            <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Edit</a></li>
+                            <li><a class="dropdown-item text-danger" href="#"><i class="bi bi-trash me-2"></i>Delete</a></li>
+                        </ul>
+                    </div>
+                </div>
+                <h5 class="fw-bold text-truncate">Google Search</h5>
+                <p class="text-muted small text-truncate">The world's most popular search engine...</p>
+                <div class="mt-auto d-flex justify-content-between align-items-center">
+                    <span class="badge bg-soft-purple text-purple">Category Name</span>
+                    <a href="https://google.com" target="_blank" class="btn btn-sm btn-primary">Visit <i class="bi bi-arrow-up-right-square ms-1"></i></a>
+                </div>
+            </div> -->
+            <!-- </div> -->
+        </div>
+    </div>
+</div>
+
+<!-- Modal -->
+<div class="modal fade" id="bookmarkModal" tabindex="-1">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title fw-bold">Save New Link</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+               <form id="bookmarkForm">
+    <input type="hidden" id="bookmarkId">
+
+    <div class="mb-3">
+        <label class="form-label">Title</label>
+        <input type="text" class="form-control" id="title">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">URL</label>
+        <input type="url" class="form-control" id="url">
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Category ID</label>
+        <input type="text" class="form-control" id="id">
+    </div>
+
+    <button type="submit" class="btn btn-primary w-100 py-3">
+        Save Bookmark
+    </button>
+</form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="bookmark.js"></script>
+</body>
+</html>
